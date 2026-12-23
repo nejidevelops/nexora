@@ -12,7 +12,7 @@ import (
 
 const websocketGUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
-func upgrade(w http.ResponseWriter, r *http.Request) (net.Conn, error) {
+func Upgrade(w http.ResponseWriter, r *http.Request) (net.Conn, error) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return nil, errors.New("Invalid HTTP method")
