@@ -25,7 +25,9 @@ func main() {
 
 		log.Printf("Websocket connection established: %s", conn.RemoteAddr())
 
-		defer conn.Close()
+		if err := transport.HandleConnection(conn); err != nil {
+			log.Printf("Connection error: %v", err)
+		}
 	})
 
 	server := &http.Server{
